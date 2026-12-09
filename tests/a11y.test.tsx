@@ -38,7 +38,13 @@ describe("accessibility (axe-core)", () => {
   it("stock picker and feed editor have labels and no violations", async () => {
     const { container } = render(
       <>
-        <StockPicker symbol="TCS.NS" busy={false} onSymbol={() => {}} onAnalyze={() => {}} />
+        <StockPicker
+          symbol="TCS.NS"
+          busy={false}
+          onSymbol={() => {}}
+          onAnalyze={() => {}}
+          onCancel={() => {}}
+        />
         <FeedEditor items={[]} busy={false} onChange={() => {}} />
       </>,
     );
@@ -88,5 +94,32 @@ describe("accessibility (axe-core)", () => {
     render(<ExplainPanel explanation={result.explanation} />);
     fireEvent.click(screen.getByRole("button", { name: "हिन्दी" }));
     expect(screen.getByText(/सलाह नहीं/).getAttribute("lang")).toBe("hi");
+  });
+});
+
+describe("stock picker controls", () => {
+  it("shows a Stop button while busy and cancels when clicked", () => {
+    const onCancel = vi.fn();
+    const { rerender } = render(
+      <StockPicker
+        symbol="TCS.NS"
+        busy
+        onSymbol={() => {}}
+        onAnalyze={() => {}}
+        onCancel={onCancel}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Stop" }));
+    expect(onCancel).toHaveBeenCalledOnce();
+    rerender(
+      <StockPicker
+        symbol="TCS.NS"
+        busy={false}
+        onSymbol={() => {}}
+        onAnalyze={() => {}}
+        onCancel={onCancel}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Stop" })).toBeNull();
   });
 });

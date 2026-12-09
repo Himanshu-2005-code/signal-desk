@@ -8,10 +8,11 @@ interface Props {
   busy: boolean;
   onSymbol: (symbol: string) => void;
   onAnalyze: () => void;
+  onCancel: () => void;
 }
 
 /** Choose an NSE stock and start the desk. */
-export function StockPicker({ symbol, busy, onSymbol, onAnalyze }: Props) {
+export function StockPicker({ symbol, busy, onSymbol, onAnalyze, onCancel }: Props) {
   return (
     <section className={styles.panel} aria-labelledby="picker-title">
       <h2 id="picker-title">1. Pick a stock</h2>
@@ -34,6 +35,11 @@ export function StockPicker({ symbol, busy, onSymbol, onAnalyze }: Props) {
         <button type="button" className={styles.primary} onClick={onAnalyze} disabled={busy}>
           {busy ? "Researching…" : "Run research desk"}
         </button>
+        {busy && (
+          <button type="button" className={styles.stop} onClick={onCancel}>
+            Stop
+          </button>
+        )}
       </div>
     </section>
   );

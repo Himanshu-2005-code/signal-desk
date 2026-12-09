@@ -21,7 +21,7 @@ export function Desk() {
   const [symbol, setSymbol] = useState(UNIVERSE[0]?.symbol ?? "");
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [history, setHistory] = useState<Record<string, Analysis>>({});
-  const { events, analysis, error, busy, run } = useAnalysis();
+  const { events, analysis, error, busy, run, cancel } = useAnalysis();
   const resultHeading = useRef<HTMLDivElement>(null);
   const docs = useMemo(
     () => new Map((analysis?.accepted ?? []).map((doc) => [doc.id, doc])),
@@ -40,7 +40,13 @@ export function Desk() {
   return (
     <div className={styles.layout}>
       <div className={styles.controls}>
-        <StockPicker symbol={symbol} busy={busy} onSymbol={setSymbol} onAnalyze={analyze} />
+        <StockPicker
+          symbol={symbol}
+          busy={busy}
+          onSymbol={setSymbol}
+          onAnalyze={analyze}
+          onCancel={cancel}
+        />
         <FeedEditor items={feed} busy={busy} onChange={setFeed} />
         <PortfolioPanel analyses={Object.values(history)} />
       </div>

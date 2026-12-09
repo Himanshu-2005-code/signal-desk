@@ -16,6 +16,12 @@ export function useAnalysis() {
 
   useEffect(() => () => inFlight.current?.abort(), []);
 
+  /** Stops an analysis in progress; the partial progress stays on screen. */
+  const cancel = useCallback(() => {
+    inFlight.current?.abort();
+    setBusy(false);
+  }, []);
+
   const run = useCallback(async (symbol: string, feed: FeedItem[]): Promise<Analysis | null> => {
     inFlight.current?.abort();
     const controller = new AbortController();
@@ -52,5 +58,5 @@ export function useAnalysis() {
     return result;
   }, []);
 
-  return { events, analysis, error, busy, run };
+  return { events, analysis, error, busy, run, cancel };
 }
