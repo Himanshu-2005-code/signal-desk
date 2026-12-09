@@ -8,11 +8,17 @@ export default async function Home() {
     <>
       <header className="site-header">
         <p className="eyebrow">Multi-agent research · Live NSE data · Google Gemini</p>
-        <h1>SignalDesk: find the signal, ignore the noise</h1>
-        <p>
-          A Researcher, a Bull, a Bear, a Skeptic and a Judge study a stock, cite every claim,
-          reject rumours and hidden instructions, and explain the result in plain English or Hindi.
+        <h1>Find the signal. Ignore the noise.</h1>
+        <p className="lede">
+          A Researcher, a Bull, a Bear, a Skeptic and a Judge study an Indian stock, cite every
+          claim, reject rumours and hidden instructions, and explain the result in plain English or
+          Hindi.
         </p>
+        <div className="header-marks" aria-hidden="true">
+          <span>Cited, not guessed</span>
+          <span>Manipulation-resistant</span>
+          <span>Risk-managed paper portfolio</span>
+        </div>
       </header>
       <main id="main">
         <Desk />
