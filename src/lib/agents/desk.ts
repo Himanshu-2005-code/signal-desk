@@ -24,7 +24,7 @@ import * as prompts from "./prompts";
 import { ruleDebate, ruleExplanation, ruleFindings, ruleThesis, forecastOf } from "./rules";
 import { argumentSchema, explainSchema, judgeSchema, researchSchema } from "./schemas";
 
-const STEP_TIMEOUT_MS = 25_000;
+const STEP_TIMEOUT_MS = 10_000;
 /** After this many failed model calls the desk stops asking the AI and finishes with rules. */
 const MAX_AI_FAILURES = 2;
 const MIN_TIME_FOR_A_CALL_MS = 3_000;
