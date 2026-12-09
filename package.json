@@ -43,7 +43,7 @@
     "jsdom": "^31.0.1",
     "knip": "^6.55.0",
     "prettier": "^3.10.2",
-    "typescript": "5.9",
+    "typescript": "7.0",
     "vitest": "^5.1.2",
     "wait-on": "^9.5.1"
   }
