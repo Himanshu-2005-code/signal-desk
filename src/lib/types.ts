@@ -6,7 +6,7 @@
 /** How much a source can be trusted, from strongest to weakest. */
 export type TrustLevel = "official" | "market-data" | "reputable" | "unverified";
 
-export type DocKind = "price" | "fundamentals" | "profile" | "news" | "filing" | "user";
+type DocKind = "price" | "fundamentals" | "profile" | "news" | "filing" | "user";
 
 export interface SourceDoc {
   /** Short stable id used in citations, such as "D3". */
@@ -52,7 +52,7 @@ export interface Argument {
 
 export type Direction = "outperform" | "underperform";
 
-export interface Forecast {
+interface Forecast {
   direction: Direction;
   /** Probability that the direction is right, between 0 and 1. */
   probability: number;

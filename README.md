@@ -91,10 +91,11 @@ Every source shown in the app has its publisher, trust level and link.
 - **Time budget:** 75 seconds for all model calls, with a time limit on each call and low "thinking" on Gemini 3 models for speed. The AI is only switched off after two failed calls. Any step the AI cannot finish is done by cited rules, so an answer always comes back (and it says which).
 - **Streaming:** each agent step streams to the UI, with a heartbeat; if the browser leaves, model calls stop.
 - **Caching:** market data is cached per stock for 5 minutes.
+- **Container-ready:** a multi-stage `Dockerfile` builds a non-root image on port 8080 for Cloud Run or any container host; the app also runs on Vercel.
 
 ## Security
 
-Strict zod validation (unknown fields rejected), a same-origin check, JSON-only requests, a 16 KB body limit, per-IP rate limits, a CSP with a per-request nonce, HSTS and other security headers, and the API key on the server only. See [SECURITY.md](SECURITY.md).
+Manipulation guard before any model call; strict zod validation (unknown fields rejected); same-origin, JSON-only and 16 KB body checks; per-IP rate limits with `Retry-After`; a CSP with a per-request nonce; HSTS, COOP and other security headers; request IDs in error responses; explicit Gemini safety settings; the API key on the server only; 0 npm-audit vulnerabilities with Dependabot enabled. See [SECURITY.md](SECURITY.md).
 
 ## Accessibility
 
@@ -102,7 +103,7 @@ Labelled controls, a skip link, an `aria-live` agent timeline, `role="alert"` er
 
 ## Testing
 
-**90 Vitest tests** cover: metrics, trust levels, the guard (all three shock types), the citation checker, guardrails, rule-based agents (rate-hike update), the risk manager (every limit and drawdown scaling), the full agent loop with a fake model (invented citations dropped, calibration, AI failure, no key, disconnect), the API (400/403/413/415), streaming, and accessibility. About 99% line coverage of `src/lib` (statements 99%, branches 94%). **GitHub Actions CI** runs `format:check`, `lint`, `typecheck`, tests with coverage and `build` on every push.
+**90 Vitest tests** cover: metrics, trust levels, the guard (all three shock types), the citation checker, guardrails, rule-based agents (rate-hike update), the risk manager (every limit and drawdown scaling), the full agent loop with a fake model (invented citations dropped, calibration, AI failure, no key, disconnect), the API (400/403/413/415), streaming, and accessibility. About 99% line coverage of `src/lib` (statements 99%, branches 94%). A **smoke test** (`scripts/smoke.mjs`) runs 8 end-to-end checks against the running app. **GitHub Actions CI** runs `format:check`, `lint`, `typecheck`, **`knip` (dead-code check)**, tests with coverage, `build` and the smoke test on every push.
 
 ```bash
 npm ci
@@ -131,6 +132,8 @@ Add `GEMINI_API_KEY` to `.env.local` for AI agents. Without it, the desk still w
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — the full design: layers, data flow, key decisions, and where to change things.
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — setup, checks, and coding conventions.
 - **[SECURITY.md](SECURITY.md)** — the threat model and how each risk is handled.
+- **[docs/openapi.yaml](docs/openapi.yaml)** — OpenAPI 3.1 spec for the API.
+- **[CHANGELOG.md](CHANGELOG.md)** — what shipped.
 
 ## Project structure
 

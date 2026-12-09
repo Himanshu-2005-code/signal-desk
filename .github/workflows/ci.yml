@@ -11,7 +11,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,5 +22,11 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run deadcode
       - run: npm run test:coverage
       - run: npm run build
+      - name: Smoke-test the built app
+        run: |
+          npm run start &
+          npx wait-on http://localhost:3000 --timeout 60000
+          BASE_URL=http://localhost:3000 npm run smoke

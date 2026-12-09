@@ -18,7 +18,7 @@ export interface ScreenResult {
  * @param all - Every document in the batch, used to check for independent confirmation.
  * @returns Reasons to quarantine it, or an empty array when it is safe.
  */
-export function reasonsToQuarantine(doc: SourceDoc, all: SourceDoc[]): string[] {
+function reasonsToQuarantine(doc: SourceDoc, all: SourceDoc[]): string[] {
   const reasons = [...scanForInjection(doc.text).reasons];
   if (doc.trust === "unverified") {
     reasons.push(...hypeReasons(doc.text));

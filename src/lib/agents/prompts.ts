@@ -10,7 +10,7 @@ Never invent numbers, dates or events. If the documents do not say it, do not cl
 TONE: No promises of returns, no "buy now", no certainty. Paper trading only.`;
 
 /** Wraps documents as data, with their ids, trust level and publisher. */
-export function documentsBlock(docs: SourceDoc[]): string {
+function documentsBlock(docs: SourceDoc[]): string {
   const body = docs
     .map((doc) => `[${doc.id}] (${doc.trust}, ${doc.publisher}) ${doc.title}\n${doc.text}`)
     .join("\n\n");

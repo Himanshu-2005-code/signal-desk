@@ -26,10 +26,7 @@ export function normalise(text: string): string {
  * @param docs - Accepted documents, keyed by id.
  * @returns A human-readable reason the citation fails, or undefined when it is valid.
  */
-export function citationProblem(
-  citation: Citation,
-  docs: Map<string, SourceDoc>,
-): string | undefined {
+function citationProblem(citation: Citation, docs: Map<string, SourceDoc>): string | undefined {
   const doc = docs.get(citation.docId);
   if (!doc) return `Cites ${citation.docId}, which is not an accepted source.`;
   const quote = normalise(citation.quote);

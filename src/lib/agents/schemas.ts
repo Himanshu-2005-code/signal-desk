@@ -35,8 +35,3 @@ export const explainSchema = z.object({
   english: z.string().min(1).max(1200),
   hindi: z.string().min(1).max(1500),
 });
-
-export type ResearchOutput = z.infer<typeof researchSchema>;
-export type ArgumentOutput = z.infer<typeof argumentSchema>;
-export type JudgeOutput = z.infer<typeof judgeSchema>;
-export type ExplainOutput = z.infer<typeof explainSchema>;

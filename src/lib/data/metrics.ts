@@ -1,5 +1,5 @@
 /** Trading days in about four weeks, the forecast horizon. */
-export const DAYS_IN_HORIZON = 20;
+const DAYS_IN_HORIZON = 20;
 const TRADING_DAYS_PER_YEAR = 252;
 
 export interface PriceMetrics {

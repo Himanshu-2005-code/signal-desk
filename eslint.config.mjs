@@ -17,6 +17,7 @@ const config = [
       "prefer-const": "error",
     },
   },
+  { files: ["scripts/**/*.mjs"], rules: { "no-console": "off" } },
   { ignores: [".next/**", "coverage/**", "node_modules/**", "next-env.d.ts"] },
 ];
 

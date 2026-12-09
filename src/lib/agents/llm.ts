@@ -2,7 +2,7 @@
  * The language-model client: a thin, testable wrapper over Google Gemini with JSON mode,
  * automatic model discovery and failover between models.
  */
-import { GoogleGenAI, ThinkingLevel } from "@google/genai";
+import { GoogleGenAI, HarmBlockThreshold, HarmCategory, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 
 export interface JsonRequest<T> {
@@ -21,6 +21,14 @@ export interface LanguageModel {
 const FALLBACK_MODEL = "gemini-flash-lite-latest";
 const MAX_MODELS_TRIED = 3;
 const DISCOVERY_TIMEOUT_MS = 5_000;
+
+/** Block medium-and-above harmful content on every call, as a responsible default. */
+const SAFETY_SETTINGS = [
+  HarmCategory.HARM_CATEGORY_HARASSMENT,
+  HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+  HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
+  HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
+].map((category) => ({ category, threshold: HarmBlockThreshold.BLOCK_MEDIUM_AND_ABOVE }));
 /** Errors where trying another model can help: busy, over quota, missing model, bad JSON, timeout. */
 const RETRYABLE =
   /(404|429|500|503|not found|quota|unavailable|overloaded|high demand|abort|timeout|json)/i;
@@ -164,6 +172,7 @@ export class GeminiModel implements LanguageModel {
         responseJsonSchema: toGeminiSchema(request.schema),
         temperature: 0.3,
         abortSignal: request.signal,
+        safetySettings: SAFETY_SETTINGS,
         // Gemini 3 models think before answering; a low level keeps each agent fast.
         ...(/gemini-3/.test(model) ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
       },

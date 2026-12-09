@@ -73,11 +73,3 @@ export function trustOf(url: string | undefined, publisher: string): TrustLevel 
   if (hosted && REPUTABLE_PUBLISHERS.includes(publisher.trim().toLowerCase())) return "reputable";
   return "unverified";
 }
-
-/** Trust levels ordered from strongest (0) to weakest. */
-export const TRUST_RANK: Record<TrustLevel, number> = {
-  official: 0,
-  "market-data": 1,
-  reputable: 2,
-  unverified: 3,
-};

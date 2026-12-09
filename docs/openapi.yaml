@@ -1,0 +1,101 @@
+openapi: 3.1.0
+info:
+  title: SignalDesk API
+  version: 1.0.0
+  description: >
+    Endpoints for the SignalDesk research desk. All responses carry security headers and no-store
+    caching. Errors return a short message and a request id.
+  license:
+    name: MIT
+servers:
+  - url: /
+paths:
+  /api/analyze:
+    post:
+      summary: Research one stock and stream the result
+      description: >
+        Validates the request, rate-limits per IP, and streams newline-delimited JSON: agent
+        events as they happen, then the final analysis. Live NSE data, with a cited rule-based
+        fallback if the model is unavailable.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeRequest"
+      responses:
+        "200":
+          description: A stream of NDJSON messages (event, result, error, ping).
+          content:
+            application/x-ndjson:
+              schema:
+                type: string
+        "400": { description: Invalid request body. }
+        "403": { description: Cross-site request. }
+        "413": { description: Body too large. }
+        "415": { description: Content-Type is not application/json. }
+        "429": { description: Rate limit exceeded; see Retry-After. }
+  /api/portfolio:
+    post:
+      summary: Build a risk-managed paper portfolio from forecasts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PortfolioRequest"
+      responses:
+        "200":
+          { description: A paper portfolio with positions, cash, sector weights and stress tests. }
+        "400": { description: Invalid request body. }
+        "429": { description: Rate limit exceeded. }
+  /api/health:
+    get:
+      summary: Liveness check
+      responses:
+        "200":
+          description: Status and whether the AI model is configured.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  ai: { type: boolean }
+components:
+  schemas:
+    FeedItem:
+      type: object
+      required: [title, publisher]
+      properties:
+        title: { type: string, minLength: 3, maxLength: 200 }
+        text: { type: string, maxLength: 2000 }
+        publisher: { type: string, minLength: 2, maxLength: 80 }
+        url: { type: string, format: uri }
+    AnalyzeRequest:
+      type: object
+      required: [symbol]
+      properties:
+        symbol: { type: string, description: An NSE symbol from the universe, e.g. RELIANCE.NS. }
+        feed:
+          type: array
+          maxItems: 5
+          items: { $ref: "#/components/schemas/FeedItem" }
+    Candidate:
+      type: object
+      required: [symbol, name, sector, direction, probability, volatility]
+      properties:
+        symbol: { type: string }
+        name: { type: string }
+        sector: { type: string }
+        direction: { type: string, enum: [outperform, underperform] }
+        probability: { type: number, minimum: 0, maximum: 1 }
+        volatility: { type: number, minimum: 0, maximum: 5 }
+    PortfolioRequest:
+      type: object
+      required: [candidates]
+      properties:
+        candidates:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Candidate" }

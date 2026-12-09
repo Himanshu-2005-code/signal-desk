@@ -16,7 +16,7 @@ export interface Candidate {
   volatility: number;
 }
 
-export interface Position {
+interface Position {
   symbol: string;
   name: string;
   sector: Sector;
@@ -25,7 +25,7 @@ export interface Position {
   stopLoss: number;
 }
 
-export interface StressResult {
+interface StressResult {
   scenario: string;
   /** Portfolio change under the shock, as a fraction (negative is a loss). */
   change: number;
@@ -65,7 +65,7 @@ function eligible(candidates: Candidate[]): Candidate[] {
  * @param candidates - Analysed stocks; only those forecast to outperform are considered.
  * @returns A map from stock symbol to its target portfolio weight.
  */
-export function sizePositions(candidates: Candidate[]): Map<string, number> {
+function sizePositions(candidates: Candidate[]): Map<string, number> {
   const picks = eligible(candidates);
   const investable = 1 - RISK_LIMITS.minCashWeight;
   const totalEdge = picks.reduce((sum, candidate) => sum + edge(candidate), 0);
@@ -90,7 +90,7 @@ export function sizePositions(candidates: Candidate[]): Map<string, number> {
 }
 
 /** Runs every stress scenario against the positions and returns the portfolio change for each. */
-export function stressTest(positions: Position[]): StressResult[] {
+function stressTest(positions: Position[]): StressResult[] {
   return STRESS_SCENARIOS.map((scenario) => ({
     scenario: scenario.name,
     change: round(

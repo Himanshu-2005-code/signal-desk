@@ -15,8 +15,11 @@ const API_HEADERS: Record<string, string> = {
  * @returns A JSON `Response` carrying the error and security headers.
  */
 export const jsonError = (status: number, error: string) => {
-  const headers = status === 429 ? { ...API_HEADERS, "Retry-After": "60" } : API_HEADERS;
-  return Response.json({ error }, { status, headers });
+  // A short request id lets a user quote an error without exposing internals.
+  const requestId = crypto.randomUUID().slice(0, 8);
+  const base = { ...API_HEADERS, "X-Request-Id": requestId };
+  const headers = status === 429 ? { ...base, "Retry-After": "60" } : base;
+  return Response.json({ error, requestId }, { status, headers });
 };
 
 export { API_HEADERS };
