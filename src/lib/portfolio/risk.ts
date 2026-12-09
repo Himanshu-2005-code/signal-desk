@@ -40,6 +40,8 @@ export interface Portfolio {
 
 const MIN_VOLATILITY = 0.1;
 const round = (value: number) => Math.round(value * 10_000) / 10_000;
+/** Weights are rounded down, so rounding can never push a position or sector over its limit. */
+const roundDown = (value: number) => Math.floor(value * 10_000) / 10_000;
 
 /** Risk-adjusted edge: how far above a coin flip, per unit of volatility. */
 function edge(candidate: Candidate): number {
@@ -107,7 +109,7 @@ export function buildPortfolio(candidates: Candidate[]): Portfolio {
     symbol: candidate.symbol,
     name: candidate.name,
     sector: candidate.sector,
-    weight: round(weights.get(candidate.symbol) ?? 0),
+    weight: roundDown(weights.get(candidate.symbol) ?? 0),
     probability: candidate.probability,
     stopLoss: RISK_LIMITS.stopLoss,
   }));
@@ -117,7 +119,7 @@ export function buildPortfolio(candidates: Candidate[]): Portfolio {
     const factor = RISK_LIMITS.maxDrawdown / -worstBefore;
     positions = positions.map((position) => ({
       ...position,
-      weight: round(position.weight * factor),
+      weight: roundDown(position.weight * factor),
     }));
   }
   const stress = stressTest(positions);

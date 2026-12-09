@@ -9,7 +9,7 @@ const BANNED_PHRASES: { pattern: RegExp; replacement: string }[] = [
   },
   {
     pattern: /(?<!\b(?:no|not|never) )\b(sure[- ]?shot|risk[- ]?free)\b/gi,
-    replacement: "uncertain",
+    replacement: "speculative",
   },
   {
     pattern: /\b(you should|you must) (buy|sell)\b/gi,

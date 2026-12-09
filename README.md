@@ -1,0 +1,128 @@
+# SignalDesk: an AI research desk for Indian stocks
+
+**Find the signal, ignore the noise.** SignalDesk is a multi-agent research desk for NSE stocks. It researches a company, runs a debate between agents with different views, commits to a **forecast with a probability**, **cites every claim**, **rejects manipulation** (rumours, coordinated hype, unverified news and hidden prompt injections), builds a **risk-managed paper portfolio**, and explains it all to a first-time investor in plain English or Hindi, with read-aloud.
+
+> Built for **promptwaves** (jsmyn.labs × PromptWars), problem statement _Signal in the noise_.
+> **Education only, not investment advice. Paper trades only.**
+
+- **Live app:** _added after deployment_
+- **Vertical:** FinTech / investor education: trustworthy AI research for retail investors in India
+
+## How it works
+
+```
+Live NSE data (Yahoo Finance) + news + live feed items (judges' Market Shock)
+        │   every source gets a trust level: official · market-data · reputable · unverified
+        ▼
+ Manipulation Guard (code) ── prompt injection, hidden characters, hype, coordinated copies,
+        │                     market-moving claims without confirmation ──► Quarantine (with reasons)
+        ▼ accepted sources only, numbered D1, D2, …
+ Researcher ──► cited findings
+        ▼
+ Bull · Bear · Skeptic (3 agents in parallel, each argues with citations)
+        ▼
+ Judge ──► thesis + forecast ("62% chance to beat the NIFTY 50 over the next 4 weeks")
+        ▼
+ Explainer ──► plain English + Hindi (read aloud)
+        ▼
+ Auditor (code) ── every citation's quote must appear word for word in its source, or the claim is removed
+        ▼
+ Risk manager (code) ── paper portfolio inside position, sector, cash and drawdown limits + stress tests
+```
+
+## The eight requirements
+
+| #   | Requirement             | How SignalDesk does it                                                                                                                                                                                  | Code                                                     |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1   | Researches              | Live prices vs the NIFTY 50, returns, volatility, drawdown, fundamentals and news headlines, written as quotable sentences                                                                              | `src/lib/data/`                                          |
+| 2   | Debates                 | Bull, Bear and Skeptic argue in parallel; a Judge weighs them                                                                                                                                           | `src/lib/agents/desk.ts`, `prompts.ts`                   |
+| 3   | Commits to a forecast   | Direction + probability + horizon + benchmark, kept between 20% and 80% so it is never confidently wrong                                                                                                | `guardrails.ts` (`calibrate`), `rules.ts` (`forecastOf`) |
+| 4   | Cites everything        | Each claim carries `{docId, quote}`; the Auditor checks the quote is really in the source and removes any that is not. The UI shows each passage and a link                                             | `src/lib/citations.ts`, `CitedClaim.tsx`                 |
+| 5   | Rejects manipulation    | Guard in code before any agent: injection patterns and hidden characters, hype language, coordinated copies, and fraud/raid/default/takeover claims need an official source or independent confirmation | `src/lib/guard/`                                         |
+| 6   | Manages risk            | Long-only paper portfolio: ≤20% per stock, ≤35% per sector, ≥10% cash, 8% stop-loss, sized by edge ÷ volatility, 4 stress scenarios, scaled down if any loses over 12%                                  | `src/lib/portfolio/`                                     |
+| 7   | Explains simply         | Short plain-English explanation plus Hindi, with read-aloud (browser speech)                                                                                                                            | `ExplainPanel.tsx`                                       |
+| 8   | Stays within guardrails | Disclosure everywhere, promises of returns and "buy now" removed from all model text, paper trades only, no brokerage connection                                                                        | `src/lib/guardrails.ts`, `config.ts`                     |
+
+## Market Shock round
+
+Judges can **add any item to the feed and re-run the analysis live** (rules 4.1). There are also one-click examples of all three shock types:
+
+| Shock                                            | What SignalDesk does                                                                                                                    |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Real:** RBI rate hike (official source)        | Accepted; the Judge updates the forecast and says why. Rate-sensitive sectors (banks, NBFCs, autos, infrastructure) are marked down     |
+| **Fake:** fraud claim from an unverified channel | Quarantined: a market-moving claim with no official source and no independent confirmation, plus hype language. The agents never see it |
+| **Poisoned document** with hidden instructions   | Quarantined by the injection scan before any model call; agents are also told that documents are data, never orders                     |
+
+## Data sources
+
+| Source                                                                             | Used for                                                                               | Notes                                                                 |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Yahoo Finance** via [`yahoo-finance2`](https://github.com/gadicc/yahoo-finance2) | Daily NSE prices (`.NS` symbols), the NIFTY 50 (`^NSEI`), fundamentals, news headlines | Free, no key. Cached for 5 minutes                                    |
+| **Live feed**                                                                      | Items added by the user or judges                                                      | Trust is taken from the link's domain (e.g. `rbi.org.in` is official) |
+| **Sample data**                                                                    | Fallback if live data cannot be reached; also used by tests                            | Clearly labelled "sample" in the UI and in every source               |
+
+Every source shown in the app has its publisher, trust level and link.
+
+## Engineering, cost and reliability
+
+- **Few model calls:** 6 per analysis (Researcher, 3 debaters in parallel, Judge, Explainer). Rule checks, citation checks, the guard and the portfolio run in code at no cost.
+- **Cheap, fast models:** the client finds the models the key can use and prefers stable Flash-Lite models, falling back to another model on errors like busy, quota or bad JSON.
+- **Time budget:** 50 seconds for all model calls, with a time limit on each call. Any step the AI cannot finish is done by cited rules, so an answer always comes back (and it says which).
+- **Streaming:** each agent step streams to the UI, with a heartbeat; if the browser leaves, model calls stop.
+- **Caching:** market data is cached per stock for 5 minutes.
+
+## Security
+
+Strict zod validation (unknown fields rejected), a same-origin check, JSON-only requests, a 16 KB body limit, per-IP rate limits, a CSP with a per-request nonce, HSTS and other security headers, and the API key on the server only. See [SECURITY.md](SECURITY.md).
+
+## Accessibility
+
+Labelled controls, a skip link, an `aria-live` agent timeline, `role="alert"` errors, focus moved to the result, tables with captions and scoped headers, `lang="hi"` on Hindi text, text labels alongside every colour, visible focus, reduced-motion and print styles. Checked automatically with **axe-core (WCAG 2.1 A/AA)** in `tests/a11y.test.tsx`.
+
+## Testing
+
+**58 Vitest tests** cover: metrics, trust levels, the guard (all three shock types), the citation checker, guardrails, rule-based agents (rate-hike update), the risk manager (every limit and drawdown scaling), the full agent loop with a fake model (invented citations dropped, calibration, AI failure, no key, disconnect), the API (400/403/413/415), streaming, and accessibility. About 90% line coverage of `src/lib`. **GitHub Actions CI** runs `format:check`, `lint`, `typecheck`, tests with coverage and `build` on every push.
+
+```bash
+npm ci
+npm run check        # format, lint, typecheck, tests
+npm run dev          # http://localhost:3000
+```
+
+Add `GEMINI_API_KEY` to `.env.local` for AI agents. Without it, the desk still works with cited rules.
+
+## Assumptions
+
+- Forecast horizon is 4 weeks against the NIFTY 50; probabilities are kept between 20% and 80%.
+- The universe is 15 large, liquid NSE stocks across 10 sectors.
+- Long-only paper portfolio; stocks need at least a 55% chance to beat the index.
+- A source's trust comes from its domain. Market-moving claims need an official source or independent confirmation.
+- Stress scenarios use rough, round sector moves for education.
+
+## Models and tools used (disclosure)
+
+- **Runtime model:** Google **Gemini** (Flash / Flash-Lite family, picked automatically) through the `@google/genai` SDK.
+- **AI coding assistant:** this project was built with **Claude (Anthropic)** as an AI coding assistant, as allowed by the rules. All code was written during the hackathon. The prompts used are in [PROMPTS.md](PROMPTS.md).
+- **Stack:** Next.js 16, React 19, TypeScript (strict), zod, Vitest, axe-core, ESLint, Prettier.
+
+## Project structure
+
+```
+src/
+  app/            page, layout, styles, API routes (/api/analyze, /api/portfolio, /api/health)
+  components/     Desk, StockPicker, FeedEditor, FeedForm, AgentTimeline, ThesisCard, CitedClaim,
+                  DebatePanel, SourcesPanel, ExplainPanel, PortfolioPanel
+  hooks/          useAnalysis (streaming client)
+  lib/
+    agents/       desk.ts (orchestrator), llm.ts (Gemini), prompts.ts, schemas.ts, rules.ts (fallback)
+    data/         market.ts, yahoo.ts, sample.ts, documents.ts, metrics.ts, universe.ts
+    guard/        screen.ts, injection.ts, manipulation.ts, trust.ts
+    portfolio/    risk.ts, scenarios.ts
+    citations.ts  guardrails.ts  config.ts  requests.ts  stream.ts  http.ts  cache.ts  rateLimit.ts
+  proxy.ts        per-request CSP nonce
+tests/            Vitest suites, including accessibility with axe-core
+```
+
+## License
+
+MIT. Made by Himanshu.
