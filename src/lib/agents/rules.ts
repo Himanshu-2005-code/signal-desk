@@ -100,6 +100,7 @@ function ruleSummary(
   return `${stock.name} ${lead} the ${BENCHMARK.name} over the last month, and recent momentum often carries on for a few weeks.${shock} The rule-based model uses momentum and volatility only, so confidence is kept modest.`;
 }
 
+/** Builds a Forecast and a checkable one-line statement from a direction and probability. */
 export function forecastOf(direction: Direction, probability: number) {
   const percent = Math.round(probability * 100);
   const verb = direction === "outperform" ? "beat" : "trail";
@@ -141,6 +142,7 @@ export function ruleDebate(
   ];
 }
 
+/** Plain-English and Hindi explanation of a thesis, without any AI. */
 export function ruleExplanation(stock: StockInfo, thesis: Thesis): Explanation {
   const percent = Math.round(thesis.forecast.probability * 100);
   const direction = thesis.forecast.direction === "outperform" ? "do better than" : "do worse than";

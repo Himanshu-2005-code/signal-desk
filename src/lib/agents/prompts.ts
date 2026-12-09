@@ -29,6 +29,7 @@ function claimsBlock(claims: Claim[]): string {
 export const RESEARCHER_SYSTEM = `${GROUND_RULES}
 ROLE: You are the Researcher. Read prices, fundamentals and news, and extract the facts that matter for the stock's next ${FORECAST_HORIZON_WEEKS} weeks against the ${BENCHMARK.name}. Prefer official and market-data documents. Return 3 to 8 findings.`;
 
+/** The Researcher's prompt: the stock and all accepted documents. */
 export function researcherPrompt(stock: StockInfo, docs: SourceDoc[]): string {
   return `Stock: ${stock.name} (${stock.symbol}), sector ${stock.sector}.\n${documentsBlock(docs)}`;
 }
@@ -40,11 +41,13 @@ const STANCE_BRIEF: Record<Stance, string> = {
     "the Skeptic. Attack weak evidence on both sides: stale data, single sources, small samples and risks nobody priced in",
 };
 
+/** System prompt for one debater (Bull, Bear or Skeptic). */
 export function debaterSystem(stance: Stance): string {
   return `${GROUND_RULES}
 ROLE: You are ${STANCE_BRIEF[stance]} over the next ${FORECAST_HORIZON_WEEKS} weeks. Use only the findings and documents given. Give 2 to 4 claims.`;
 }
 
+/** A debater's prompt: the stock, the Researcher's findings and the documents. */
 export function debaterPrompt(stock: StockInfo, findings: Claim[], docs: SourceDoc[]): string {
   return `Stock: ${stock.name} (${stock.symbol}).\nResearcher findings:\n${claimsBlock(findings)}\n${documentsBlock(docs)}`;
 }
@@ -54,6 +57,7 @@ ROLE: You are the Judge. Weigh the Bull, Bear and Skeptic and decide whether the
 Give a calibrated probability between 0.2 and 0.8 that your direction is right: near 0.5 when evidence is mixed or thin, further from 0.5 only with strong, multi-source evidence.
 If a document reports a new market event (for example a rate change), say how it changes your view and why. List the main risks.`;
 
+/** The Judge's prompt: the three debaters' cases and the documents. */
 export function judgePrompt(
   stock: StockInfo,
   debate: { stance: Stance; summary: string; claims: Claim[] }[],
@@ -70,6 +74,7 @@ Use short sentences and everyday words; explain any finance word you must use. S
 Then write the same explanation in simple Hindi (Devanagari).
 Always end with: this is education, not advice, and only paper money is used. Never promise returns or tell anyone to buy or sell.`;
 
+/** The Explainer's prompt: the forecast statement, the reasoning and the risks. */
 export function explainerPrompt(
   stock: StockInfo,
   statement: string,

@@ -89,6 +89,7 @@ export function sizePositions(candidates: Candidate[]): Map<string, number> {
   return weights;
 }
 
+/** Runs every stress scenario against the positions and returns the portfolio change for each. */
 export function stressTest(positions: Position[]): StressResult[] {
   return STRESS_SCENARIOS.map((scenario) => ({
     scenario: scenario.name,

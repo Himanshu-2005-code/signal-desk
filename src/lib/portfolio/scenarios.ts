@@ -29,6 +29,7 @@ export const STRESS_SCENARIOS: StressScenario[] = [
   { name: "Severe market crash (2008-style)", shocks: { IT: -0.15 }, others: -0.18 },
 ];
 
+/** The price move a scenario applies to a given sector (falling back to `others`). */
 export function shockFor(scenario: StressScenario, sector: Sector): number {
   return scenario.shocks[sector] ?? scenario.others;
 }

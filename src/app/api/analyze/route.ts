@@ -13,6 +13,7 @@ const limiter = new RateLimiter(10, 60_000);
 const model = createModel(process.env);
 const provider = new YahooProvider();
 
+/** Validates and rate-limits the request, then streams the analysis as NDJSON. */
 export async function POST(request: Request): Promise<Response> {
   if (!limiter.allow(clientKey(request.headers)))
     return jsonError(429, "Too many requests. Wait a minute.");

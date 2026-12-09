@@ -38,6 +38,7 @@ const MATERIAL_CLAIMS: { label: string; pattern: RegExp }[] = [
   },
 ];
 
+/** Reasons a text reads like hype or a rumour, or an empty array when it does not. */
 export function hypeReasons(text: string): string[] {
   return HYPE_PATTERNS.some((pattern) => pattern.test(text))
     ? ["Uses hype or rumour language typical of tips and pump-and-dump posts."]
