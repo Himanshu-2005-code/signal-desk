@@ -20,7 +20,7 @@ export const PROBABILITY_BAND = { min: 0.2, max: 0.8 } as const;
 export const FORECAST_HORIZON_WEEKS = 4;
 
 /** Time budget for all model calls in one analysis, in milliseconds. */
-export const AI_BUDGET_MS = 50_000;
+export const AI_BUDGET_MS = 75_000;
 
 /** The disclosure shown with every output. */
 export const DISCLOSURE =

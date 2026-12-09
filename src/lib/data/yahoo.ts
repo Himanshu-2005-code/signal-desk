@@ -3,7 +3,7 @@ import type { PricePoint } from "./metrics";
 import type { Fundamentals, MarketDataProvider, NewsItem } from "./provider";
 
 const HISTORY_DAYS = 180;
-const NEWS_COUNT = 8;
+const NEWS_COUNT = 6;
 const DAY_MS = 86_400_000;
 
 /** Live NSE data from Yahoo Finance (free, no API key). */

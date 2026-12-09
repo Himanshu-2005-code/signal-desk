@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 
 export interface JsonRequest<T> {
@@ -95,7 +95,7 @@ export class GeminiModel implements LanguageModel {
   private discovery: Promise<void> | null = null;
 
   constructor(apiKey: string, pinnedModel?: string) {
-    this.ai = new GoogleGenAI({ apiKey });
+    this.ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
     this.models = [pinnedModel ?? FALLBACK_MODEL];
   }
 
@@ -143,6 +143,8 @@ export class GeminiModel implements LanguageModel {
         responseJsonSchema: toGeminiSchema(request.schema),
         temperature: 0.3,
         abortSignal: request.signal,
+        // Gemini 3 models think before answering; a low level keeps each agent fast.
+        ...(/gemini-3/.test(model) ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
       },
     });
     return request.schema.parse(parseJson(response.text ?? ""));

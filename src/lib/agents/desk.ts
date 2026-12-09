@@ -20,7 +20,9 @@ import * as prompts from "./prompts";
 import { ruleDebate, ruleExplanation, ruleFindings, ruleThesis, forecastOf } from "./rules";
 import { argumentSchema, explainSchema, judgeSchema, researchSchema } from "./schemas";
 
-const STEP_TIMEOUT_MS = 20_000;
+const STEP_TIMEOUT_MS = 25_000;
+/** After this many failed model calls the desk stops asking the AI and finishes with rules. */
+const MAX_AI_FAILURES = 2;
 const MIN_TIME_FOR_A_CALL_MS = 3_000;
 const STANCES: Stance[] = ["bull", "bear", "skeptic"];
 const STANCE_AGENT = { bull: "Bull", bear: "Bear", skeptic: "Skeptic" } as const;
@@ -34,7 +36,7 @@ type Emit = (event: DeskEvent) => void;
  */
 export class ResearchDesk {
   private readonly deadline = Date.now() + AI_BUDGET_MS;
-  private aiFailed = false;
+  private aiFailures = 0;
   private readonly reports: CitationReport[] = [];
 
   constructor(
@@ -59,7 +61,7 @@ export class ResearchDesk {
       accepted,
       quarantined,
       volatility: pack.metrics.volatility,
-      source: this.model && !this.aiFailed ? "ai" : "rules",
+      source: this.model && this.aiFailures === 0 ? "ai" : "rules",
       dataMode: pack.mode,
       generatedAt: new Date().toISOString(),
     };
@@ -86,12 +88,17 @@ export class ResearchDesk {
     call: (model: LanguageModel, timeoutMs: number) => Promise<T>,
   ): Promise<T | undefined> {
     const remaining = this.deadline - Date.now();
-    if (!this.model || this.aiFailed || remaining < MIN_TIME_FOR_A_CALL_MS || this.signal?.aborted)
+    if (
+      !this.model ||
+      this.aiFailures >= MAX_AI_FAILURES ||
+      remaining < MIN_TIME_FOR_A_CALL_MS ||
+      this.signal?.aborted
+    )
       return undefined;
     try {
       return await call(this.model, Math.min(STEP_TIMEOUT_MS, remaining));
     } catch (error) {
-      this.aiFailed = true;
+      this.aiFailures += 1;
       console.warn(`${label} failed, using rules:`, String(error).slice(0, 160));
       this.emit({
         agent: "Auditor",

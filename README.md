@@ -67,7 +67,7 @@ Every source shown in the app has its publisher, trust level and link.
 
 - **Few model calls:** 6 per analysis (Researcher, 3 debaters in parallel, Judge, Explainer). Rule checks, citation checks, the guard and the portfolio run in code at no cost.
 - **Cheap, fast models:** the client finds the models the key can use and prefers stable Flash-Lite models, falling back to another model on errors like busy, quota or bad JSON.
-- **Time budget:** 50 seconds for all model calls, with a time limit on each call. Any step the AI cannot finish is done by cited rules, so an answer always comes back (and it says which).
+- **Time budget:** 75 seconds for all model calls, with a time limit on each call and low "thinking" on Gemini 3 models for speed. The AI is only switched off after two failed calls. Any step the AI cannot finish is done by cited rules, so an answer always comes back (and it says which).
 - **Streaming:** each agent step streams to the UI, with a heartbeat; if the browser leaves, model calls stop.
 - **Caching:** market data is cached per stock for 5 minutes.
 

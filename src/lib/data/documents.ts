@@ -3,7 +3,7 @@ import type { SourceDoc, StockInfo } from "../types";
 import { formatPercent, formatRupees, type PriceMetrics } from "./metrics";
 import type { Fundamentals, NewsItem } from "./provider";
 
-const SUMMARY_LIMIT = 700;
+const SUMMARY_LIMIT = 400;
 
 /** Price facts written as plain sentences, so agents can quote them exactly. */
 export function priceDocument(
