@@ -30,6 +30,14 @@ Live NSE data (Yahoo Finance) + news + live feed items (judges' Market Shock)
  Risk manager (code) ── paper portfolio inside position, sector, cash and drawdown limits + stress tests
 ```
 
+## Approach and logic
+
+**Vertical / persona:** a first-time Indian retail investor who is flooded with tips, hype and headlines and cannot tell signal from noise.
+
+**Core idea:** treat trust as a first-class input. Every piece of data is a _source document_ with a trust level (official, market-data, reputable, unverified). A **manipulation guard runs in code before any AI sees the data**, so rumours, coordinated hype and hidden prompt-injection never enter the reasoning. Then a team of agents argues the case, a judge commits to a **probability** (never false certainty), and a **citation checker removes any claim whose quote is not word-for-word in a real source**. Finally a risk manager turns forecasts into a paper portfolio inside hard limits, and an explainer puts it in plain English and Hindi.
+
+**Decision logic in short:** gather live data → guard → cited research → Bull/Bear/Skeptic debate → judge's calibrated forecast → citation audit → risk-managed paper portfolio → plain-language explanation. If the AI is busy, cited rule-based agents finish the same pipeline, so the user always gets a sourced answer.
+
 ## The eight requirements
 
 | #   | Requirement             | How SignalDesk does it                                                                                                                                                                                  | Code                                                     |

@@ -17,6 +17,16 @@ export function ThesisCard({
       <h2 id="thesis-title" tabIndex={-1}>
         {analysis.stock.name}: forecast
       </h2>
+      <p className={styles.dataTag}>
+        <span
+          className={`${styles.badge} ${analysis.dataMode === "live" ? styles.official : styles.unverified}`}
+        >
+          {analysis.dataMode === "live" ? "Live data" : "Sample data"}
+        </span>{" "}
+        {analysis.dataMode === "live"
+          ? "Live NSE data from Yahoo Finance"
+          : "Live data unavailable — labelled sample data"}
+      </p>
       <p className={styles.forecast}>
         <span className={styles.bigNumber}>{percent}%</span> {thesis.forecast.statement}
       </p>
