@@ -113,6 +113,12 @@ Add `GEMINI_API_KEY` to `.env.local` for AI agents. Without it, the desk still w
 - **AI coding assistant:** this project was built with **Claude (Anthropic)** as an AI coding assistant, as allowed by the rules. All code was written during the hackathon. The prompts used are in [PROMPTS.md](PROMPTS.md).
 - **Stack:** Next.js 16, React 19, TypeScript (strict), zod, Vitest, axe-core, ESLint, Prettier.
 
+## Documentation
+
+- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — the full design: layers, data flow, key decisions, and where to change things.
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** — setup, checks, and coding conventions.
+- **[SECURITY.md](SECURITY.md)** — the threat model and how each risk is handled.
+
 ## Project structure
 
 ```

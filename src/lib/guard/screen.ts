@@ -1,3 +1,7 @@
+/**
+ * The manipulation guard. Every document passes through here before any agent sees it;
+ * unsafe documents are quarantined with human-readable reasons.
+ */
 import type { Quarantine, SourceDoc } from "../types";
 import { sanitize, scanForInjection } from "./injection";
 import { coordinatedCopies, hypeReasons, independentSupport, materialClaim } from "./manipulation";
@@ -7,7 +11,13 @@ export interface ScreenResult {
   quarantined: Quarantine[];
 }
 
-/** Reasons to keep one document away from the agents (empty when it is safe to use). */
+/**
+ * Decides whether one document is safe for the agents to read.
+ *
+ * @param doc - The document under review.
+ * @param all - Every document in the batch, used to check for independent confirmation.
+ * @returns Reasons to quarantine it, or an empty array when it is safe.
+ */
 export function reasonsToQuarantine(doc: SourceDoc, all: SourceDoc[]): string[] {
   const reasons = [...scanForInjection(doc.text).reasons];
   if (doc.trust === "unverified") {

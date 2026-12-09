@@ -1,3 +1,7 @@
+/**
+ * Streaming: runs the desk and streams each agent step to the browser as newline-delimited
+ * JSON, with a heartbeat, cancellation and a safe error path.
+ */
 import { ResearchDesk } from "./agents/desk";
 import type { LanguageModel } from "./agents/llm";
 import { gatherDocuments } from "./data/market";

@@ -1,3 +1,8 @@
+/**
+ * Citation checking: verifies that every quote an agent cites really appears in an
+ * accepted source, and removes any claim that does not. This is the defence against
+ * hallucination, run in code after the model answers.
+ */
 import type { Citation, CitationReport, Claim, SourceDoc } from "./types";
 
 /** Shortest quote accepted as evidence; shorter ones could match almost anything. */
@@ -14,7 +19,13 @@ export function normalise(text: string): string {
     .trim();
 }
 
-/** Why a citation fails, or undefined when its quote really is in the cited document. */
+/**
+ * Checks one citation against the accepted documents.
+ *
+ * @param citation - The document id and the quote the claim relies on.
+ * @param docs - Accepted documents, keyed by id.
+ * @returns A human-readable reason the citation fails, or undefined when it is valid.
+ */
 export function citationProblem(
   citation: Citation,
   docs: Map<string, SourceDoc>,
@@ -36,6 +47,10 @@ export interface VerifiedClaims {
  * Keeps only claims whose every citation is real. A claim with no citation, or with any
  * citation that is not word-for-word in an accepted document, counts as a hallucination
  * and is dropped, with the reason recorded.
+ *
+ * @param claims - The claims a model produced, each with its citations.
+ * @param accepted - The documents that passed the manipulation guard.
+ * @returns The surviving claims and a report of how many citations checked out.
  */
 export function verifyClaims(claims: Claim[], accepted: SourceDoc[]): VerifiedClaims {
   const docs = new Map(accepted.map((doc) => [doc.id, doc]));

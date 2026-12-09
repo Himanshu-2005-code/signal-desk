@@ -1,3 +1,7 @@
+/**
+ * Rules for spotting market manipulation: rumour and hype language, coordinated copies,
+ * and market-moving claims that need independent confirmation.
+ */
 import type { SourceDoc } from "../types";
 
 /** Words typical of rumours, pump-and-dump hype and unverified tips. */

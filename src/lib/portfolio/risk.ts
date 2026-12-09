@@ -1,3 +1,7 @@
+/**
+ * The risk manager: turns the desk's forecasts into a long-only paper portfolio that
+ * respects position, sector, cash and drawdown limits, then stress-tests it.
+ */
 import { RISK_LIMITS } from "../config";
 import type { Direction, Sector } from "../types";
 import { shockFor, STRESS_SCENARIOS } from "./scenarios";
@@ -55,7 +59,12 @@ function eligible(candidates: Candidate[]): Candidate[] {
   );
 }
 
-/** Sizes by edge, then caps each position, then caps each sector. Leftover money stays in cash. */
+/**
+ * Sizes by edge, then caps each position, then caps each sector. Leftover money stays in cash.
+ *
+ * @param candidates - Analysed stocks; only those forecast to outperform are considered.
+ * @returns A map from stock symbol to its target portfolio weight.
+ */
 export function sizePositions(candidates: Candidate[]): Map<string, number> {
   const picks = eligible(candidates);
   const investable = 1 - RISK_LIMITS.minCashWeight;
@@ -102,6 +111,9 @@ function sectorTotals(positions: Position[]): Partial<Record<Sector, number>> {
 /**
  * Builds a paper portfolio that respects every limit in RISK_LIMITS, then stress-tests it.
  * If the worst scenario would lose more than the drawdown limit, all positions are scaled down.
+ *
+ * @param candidates - Every stock the desk has analysed, with its forecast and volatility.
+ * @returns A paper portfolio: positions, cash, sector weights, stress results and notes.
  */
 export function buildPortfolio(candidates: Candidate[]): Portfolio {
   const weights = sizePositions(candidates);

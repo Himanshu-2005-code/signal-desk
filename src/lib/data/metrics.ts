@@ -37,7 +37,12 @@ function standardDeviation(values: number[]): number {
   return Math.sqrt(variance);
 }
 
-/** Largest peak-to-trough fall, as a negative fraction (or 0 if prices never fell). */
+/**
+ * Largest peak-to-trough fall during the series.
+ *
+ * @param closes - Closing prices in date order.
+ * @returns The worst drawdown as a negative fraction, or 0 if prices never fell.
+ */
 export function maxDrawdown(closes: number[]): number {
   let peak = closes[0] ?? 0;
   let worst = 0;
@@ -48,7 +53,12 @@ export function maxDrawdown(closes: number[]): number {
   return worst;
 }
 
-/** Works out the numbers the desk reasons about. Needs at least two prices. */
+/**
+ * Works out the numbers the desk reasons about from a series of closing prices.
+ *
+ * @param points - Daily closes in date order. At least two are required.
+ * @returns Last close, horizon and period returns, annualised volatility and max drawdown.
+ */
 export function computeMetrics(points: PricePoint[]): PriceMetrics {
   if (points.length < 2) throw new Error("Need at least two prices to compute metrics.");
   const closes = points.map((point) => point.close);

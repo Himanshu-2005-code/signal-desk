@@ -1,3 +1,7 @@
+/**
+ * The language-model client: a thin, testable wrapper over Google Gemini with JSON mode,
+ * automatic model discovery and failover between models.
+ */
 import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { z } from "zod";
 
@@ -21,7 +25,14 @@ const DISCOVERY_TIMEOUT_MS = 5_000;
 const RETRYABLE =
   /(404|429|500|503|not found|quota|unavailable|overloaded|high demand|abort|timeout|json)/i;
 
-/** Rejects when the promise takes longer than `ms`. */
+/**
+ * Races a promise against a timeout.
+ *
+ * @param promise - The work to bound.
+ * @param ms - How long to wait before giving up.
+ * @param label - A name used in the timeout error message.
+ * @returns The promise's value, or rejects if it takes longer than `ms`.
+ */
 export function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_, reject) => {
@@ -33,6 +44,9 @@ export function withTimeout<T>(promise: Promise<T>, ms: number, label: string): 
 /**
  * Orders Flash models for use: stable before preview, Flash-Lite first (faster, higher free
  * quota), newest version first. Skips image, audio and other non-text models.
+ *
+ * @param names - Raw model names from the Gemini API (e.g. "models/gemini-3.1-flash").
+ * @returns Bare model names, best first.
  */
 export function rankModels(names: string[]): string[] {
   const version = (name: string) => Number(/gemini-(\d+(?:\.\d+)?)/.exec(name)?.[1] ?? 0);

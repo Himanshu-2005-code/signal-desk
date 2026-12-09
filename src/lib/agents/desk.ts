@@ -1,3 +1,7 @@
+/**
+ * The orchestrator. ResearchDesk runs the agents in order, verifies every citation,
+ * and substitutes cited rule-based agents for any AI step that cannot finish.
+ */
 import { AI_BUDGET_MS } from "../config";
 import { mergeReports, verifyClaims } from "../citations";
 import type { MarketPack } from "../data/market";
