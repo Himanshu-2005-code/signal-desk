@@ -5,7 +5,7 @@
 > Built for **promptwaves** (jsmyn.labs × PromptWars), problem statement _Signal in the noise_.
 > **Education only, not investment advice. Paper trades only.**
 
-- **Live app:** _added after deployment_
+- **Live app:** https://signal-desk-himanshuphogat1467-4001.vercel.app
 - **Vertical:** FinTech / investor education: trustworthy AI research for retail investors in India
 
 ## How it works

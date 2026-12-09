@@ -17,6 +17,8 @@ describe("source trust", () => {
     expect(trustOf(undefined, "Reuters")).toBe("reputable");
     expect(trustOf("https://rbi.org.in.evil.example/x", "RBI")).toBe("unverified");
     expect(trustOf("not a url", "Random blog")).toBe("unverified");
+    expect(trustOf("https://finance.yahoo.com/news/x", "Reuters")).toBe("reputable");
+    expect(trustOf("https://finance.yahoo.com/news/x", "Insider Monkey")).toBe("unverified");
   });
 });
 
