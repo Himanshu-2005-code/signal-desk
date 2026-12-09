@@ -1,0 +1,117 @@
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --text: #13202f;
+  --muted: #4a5a6c;
+  --line: #d5dde8;
+  --brand: #0b4f9c;
+  --brand-dark: #083a73;
+  --ok: #1d6b3a;
+  --warn: #8a4b00;
+  --danger: #a3192b;
+  --focus: #1a5fd0;
+  --radius: 12px;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans",
+    "Noto Sans Devanagari",
+    sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+a {
+  color: var(--brand);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--focus);
+}
+
+.site-header {
+  padding: 2rem 1rem 1.5rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #0a2540, #0b4f9c);
+}
+
+.site-header h1 {
+  margin: 0.25rem auto 0.5rem;
+  max-width: 48rem;
+}
+
+.site-header p {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.site-footer {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
