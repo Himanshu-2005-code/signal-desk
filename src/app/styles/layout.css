@@ -1,0 +1,90 @@
+/* Page chrome: the header, the main column and the footer. */
+.site-header {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 1.5rem 4rem;
+  text-align: center;
+  color: #f4efe3;
+  background:
+    radial-gradient(900px 500px at 50% -40%, rgba(255, 255, 255, 0.12), transparent 70%),
+    linear-gradient(160deg, var(--forest-deep) 0%, var(--forest) 55%, #1a4232 100%);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.site-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #cfe3d4;
+}
+
+.site-header h1 {
+  margin: 0 auto 1rem;
+  max-width: 20ch;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  color: #fdfbf4;
+}
+
+.site-header .lede {
+  max-width: 46rem;
+  margin: 0 auto;
+  font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+  color: #dfe9df;
+}
+
+.header-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
+.header-marks span {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #eaf2ea;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1rem;
+}
+
+.site-footer {
+  max-width: 80rem;
+  margin: 1rem auto 0;
+  padding: 1.75rem 1.25rem 3rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.site-footer p {
+  max-width: 60rem;
+}
