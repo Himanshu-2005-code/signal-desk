@@ -1,7 +1,25 @@
 import { MAX_BODY_BYTES } from "./requests";
 
-export const jsonError = (status: number, error: string) =>
-  Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+/** Security headers applied to every API response, matching the page headers. */
+const API_HEADERS: Record<string, string> = {
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+};
+
+/**
+ * Builds a JSON error response with the standard security headers.
+ *
+ * @param status - HTTP status code.
+ * @param error - A short, safe message for the user (never internal detail).
+ * @returns A JSON `Response` carrying the error and security headers.
+ */
+export const jsonError = (status: number, error: string) => {
+  const headers = status === 429 ? { ...API_HEADERS, "Retry-After": "60" } : API_HEADERS;
+  return Response.json({ error }, { status, headers });
+};
+
+export { API_HEADERS };
 
 /** Only this site's own pages may call the API. */
 export function sameOrigin(request: Request): boolean {

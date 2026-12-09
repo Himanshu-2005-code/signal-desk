@@ -1,4 +1,4 @@
-import { jsonError, readJsonBody } from "@/lib/http";
+import { API_HEADERS, jsonError, readJsonBody } from "@/lib/http";
 import { buildPortfolio } from "@/lib/portfolio/risk";
 import { clientKey, RateLimiter } from "@/lib/rateLimit";
 import { firstIssue, portfolioRequestSchema } from "@/lib/requests";
@@ -15,7 +15,5 @@ export async function POST(request: Request): Promise<Response> {
   if (body instanceof Response) return body;
   const parsed = portfolioRequestSchema.safeParse(body);
   if (!parsed.success) return jsonError(400, firstIssue(parsed.error));
-  return Response.json(buildPortfolio(parsed.data.candidates), {
-    headers: { "Cache-Control": "no-store" },
-  });
+  return Response.json(buildPortfolio(parsed.data.candidates), { headers: API_HEADERS });
 }

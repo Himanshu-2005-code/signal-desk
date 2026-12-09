@@ -43,7 +43,7 @@ export function Desk() {
         <FeedEditor items={feed} busy={busy} onChange={setFeed} />
         <PortfolioPanel analyses={Object.values(history)} />
       </div>
-      <div className={styles.results}>
+      <div className={styles.results} aria-busy={busy}>
         {error && (
           <p role="alert" className={styles.error}>
             {error}
