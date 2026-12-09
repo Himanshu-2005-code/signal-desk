@@ -26,6 +26,7 @@ export const STRESS_SCENARIOS: StressScenario[] = [
     shocks: { Energy: 0.04, Automobile: -0.06, FMCG: -0.03, Infrastructure: -0.03 },
     others: -0.02,
   },
+  { name: "Severe market crash (2008-style)", shocks: { IT: -0.15 }, others: -0.18 },
 ];
 
 export function shockFor(scenario: StressScenario, sector: Sector): number {

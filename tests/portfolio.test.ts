@@ -50,7 +50,7 @@ describe("risk manager", () => {
       candidate("B", "Banking"),
       candidate("C", "Automobile"),
     ]);
-    expect(portfolio.stress).toHaveLength(4);
+    expect(portfolio.stress).toHaveLength(5);
     expect(-portfolio.worstLoss).toBeLessThanOrEqual(RISK_LIMITS.maxDrawdown + 1e-9);
   });
 

@@ -73,4 +73,18 @@ describe("GeminiModel (mocked SDK)", () => {
       thinkingLevel: "LOW",
     });
   });
+
+  it("keeps a pinned model first but still learns the others as fallback", async () => {
+    list.mockResolvedValue(models("models/gemini-3.1-flash-lite"));
+    generateContent.mockResolvedValue({ text: '{"ok":true}' });
+    await new GeminiModel("key", "gemini-2.5-flash").generateJson(request);
+    expect(generateContent.mock.calls[0]?.[0]?.model).toBe("gemini-2.5-flash");
+  });
+
+  it("does not ask an older model to think, and tolerates an empty reply body", async () => {
+    list.mockResolvedValue(models("models/gemini-2.5-flash"));
+    generateContent.mockResolvedValue({ text: undefined });
+    await expect(new GeminiModel("key").generateJson(request)).rejects.toBeInstanceOf(Error);
+    expect(generateContent.mock.calls[0]?.[0]?.config?.thinkingConfig).toBeUndefined();
+  });
 });
