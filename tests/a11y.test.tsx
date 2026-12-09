@@ -7,6 +7,7 @@ import { DebatePanel } from "@/components/DebatePanel";
 import { ExplainPanel } from "@/components/ExplainPanel";
 import { FeedEditor } from "@/components/FeedEditor";
 import { PortfolioPanel } from "@/components/PortfolioPanel";
+import { ScorecardPanel } from "@/components/ScorecardPanel";
 import { SourcesPanel } from "@/components/SourcesPanel";
 import { StockPicker } from "@/components/StockPicker";
 import { ThesisCard } from "@/components/ThesisCard";
@@ -70,6 +71,7 @@ describe("accessibility (axe-core)", () => {
     const { container } = render(
       <>
         <ThesisCard analysis={result} docs={docs} />
+        <ScorecardPanel analysis={result} />
         <ExplainPanel explanation={result.explanation} />
         <DebatePanel debate={result.debate} docs={docs} />
         <SourcesPanel accepted={result.accepted} quarantined={result.quarantined} />
@@ -78,6 +80,7 @@ describe("accessibility (axe-core)", () => {
     );
     expect(await violations(container)).toEqual([]);
     expect(screen.getByText(/Quarantined \(2\)/)).toBeTruthy();
+    expect(screen.getByText("Trust & safety scorecard")).toBeTruthy();
   });
 
   it("switches the explanation to Hindi", async () => {

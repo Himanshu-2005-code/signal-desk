@@ -11,6 +11,7 @@ import { ExplainPanel } from "./ExplainPanel";
 import { FeedEditor } from "./FeedEditor";
 import styles from "./Panels.module.css";
 import { PortfolioPanel } from "./PortfolioPanel";
+import { ScorecardPanel } from "./ScorecardPanel";
 import { SourcesPanel } from "./SourcesPanel";
 import { StockPicker } from "./StockPicker";
 import { ThesisCard } from "./ThesisCard";
@@ -53,6 +54,7 @@ export function Desk() {
         {analysis && (
           <div ref={resultHeading}>
             <ThesisCard analysis={analysis} docs={docs} />
+            <ScorecardPanel analysis={analysis} />
             <ExplainPanel explanation={analysis.explanation} />
             <DebatePanel debate={analysis.debate} docs={docs} />
             <SourcesPanel accepted={analysis.accepted} quarantined={analysis.quarantined} />
