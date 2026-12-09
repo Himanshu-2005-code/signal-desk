@@ -93,9 +93,12 @@ export class GeminiModel implements LanguageModel {
   private readonly ai: GoogleGenAI;
   private models: string[];
   private discovery: Promise<void> | null = null;
+  /** True when GEMINI_MODEL pinned a model, so discovery keeps it first. */
+  private readonly pinned: boolean;
 
   constructor(apiKey: string, pinnedModel?: string) {
     this.ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: "v1beta" } });
+    this.pinned = Boolean(pinnedModel);
     this.models = [pinnedModel ?? FALLBACK_MODEL];
   }
 
@@ -104,7 +107,11 @@ export class GeminiModel implements LanguageModel {
       const names: string[] = [];
       for await (const model of await this.ai.models.list()) if (model.name) names.push(model.name);
       const ranked = rankModels(names);
-      if (ranked.length > 0) this.models = [...new Set([...this.models.slice(0, 1), ...ranked])];
+      if (ranked.length > 0) {
+        // A pinned model stays first; otherwise trust the discovered ranking.
+        const preferred = this.pinned ? this.models.slice(0, 1) : [];
+        this.models = [...new Set([...preferred, ...ranked])];
+      }
     };
     this.discovery ??= withTimeout(lookup(), DISCOVERY_TIMEOUT_MS, "Model discovery").catch(
       (error: unknown) => {

@@ -89,7 +89,7 @@ Labelled controls, a skip link, an `aria-live` agent timeline, `role="alert"` er
 
 ## Testing
 
-**58 Vitest tests** cover: metrics, trust levels, the guard (all three shock types), the citation checker, guardrails, rule-based agents (rate-hike update), the risk manager (every limit and drawdown scaling), the full agent loop with a fake model (invented citations dropped, calibration, AI failure, no key, disconnect), the API (400/403/413/415), streaming, and accessibility. About 90% line coverage of `src/lib`. **GitHub Actions CI** runs `format:check`, `lint`, `typecheck`, tests with coverage and `build` on every push.
+**74 Vitest tests** cover: metrics, trust levels, the guard (all three shock types), the citation checker, guardrails, rule-based agents (rate-hike update), the risk manager (every limit and drawdown scaling), the full agent loop with a fake model (invented citations dropped, calibration, AI failure, no key, disconnect), the API (400/403/413/415), streaming, and accessibility. About 98% line coverage of `src/lib` (statements 97%, branches 88%). **GitHub Actions CI** runs `format:check`, `lint`, `typecheck`, tests with coverage and `build` on every push.
 
 ```bash
 npm ci
