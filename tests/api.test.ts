@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { POST as analyze } from "@/app/api/analyze/route";
 import { GET as health } from "@/app/api/health/route";
+import { GET as healthz } from "@/app/healthz/route";
 import { POST as portfolio } from "@/app/api/portfolio/route";
 import { splitLines } from "@/lib/client/ndjson";
 import { gatherDocuments } from "@/lib/data/market";
@@ -70,6 +71,11 @@ describe("API: portfolio, health and stream", () => {
 
   it("reports health without revealing the key", async () => {
     const body = await health().json();
+    expect(body).toEqual({ status: "ok", ai: expect.any(Boolean) });
+  });
+
+  it("serves the same payload at /healthz for container probes", async () => {
+    const body = await healthz().json();
     expect(body).toEqual({ status: "ok", ai: expect.any(Boolean) });
   });
 
