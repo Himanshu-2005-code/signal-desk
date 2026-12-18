@@ -2,15 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useAnalysis } from "@/hooks/useAnalysis";
+import { useHistory } from "@/lib/client/history";
 import type { FeedItem } from "@/lib/data/market";
 import { UNIVERSE } from "@/lib/data/universe";
-import type { Analysis } from "@/lib/types";
 import { AgentTimeline } from "./AgentTimeline";
 import { DebatePanel } from "./DebatePanel";
 import { ExplainPanel } from "./ExplainPanel";
 import { FeedEditor } from "./FeedEditor";
 import styles from "./Panels.module.css";
-import { PortfolioPanel } from "./PortfolioPanel";
 import { ScorecardPanel } from "./ScorecardPanel";
 import { SourcesPanel } from "./SourcesPanel";
 import { StockPicker } from "./StockPicker";
@@ -20,7 +19,7 @@ import { ThesisCard } from "./ThesisCard";
 export function Desk() {
   const [symbol, setSymbol] = useState(UNIVERSE[0]?.symbol ?? "");
   const [feed, setFeed] = useState<FeedItem[]>([]);
-  const [history, setHistory] = useState<Record<string, Analysis>>({});
+  const { history, save } = useHistory();
   const { events, analysis, error, busy, run, cancel } = useAnalysis();
   const resultHeading = useRef<HTMLDivElement>(null);
   const docs = useMemo(
@@ -32,9 +31,11 @@ export function Desk() {
     if (analysis) resultHeading.current?.querySelector<HTMLElement>("h2")?.focus();
   }, [analysis]);
 
+  const analyzed = Object.keys(history).length;
+
   const analyze = async () => {
     const result = await run(symbol, feed);
-    if (result) setHistory((current) => ({ ...current, [result.stock.symbol]: result }));
+    if (result) save(result);
   };
 
   return (
@@ -48,7 +49,12 @@ export function Desk() {
           onCancel={cancel}
         />
         <FeedEditor items={feed} busy={busy} onChange={setFeed} />
-        <PortfolioPanel analyses={Object.values(history)} />
+        {analyzed > 0 && (
+          <p className={styles.deskNote}>
+            {analyzed} stock{analyzed === 1 ? "" : "s"} analysed this session. Build a risk-managed
+            book in <a href="/portfolio">Paper portfolio</a>.
+          </p>
+        )}
       </div>
       <div className={styles.results} aria-busy={busy}>
         {error && (

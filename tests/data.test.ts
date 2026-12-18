@@ -17,6 +17,7 @@ const brokenLive: MarketDataProvider = {
   prices: () => Promise.reject(new Error("network down")),
   news: () => Promise.resolve([]),
   fundamentals: () => Promise.resolve({}),
+  quotes: () => Promise.reject(new Error("network down")),
 };
 
 describe("market data assembly", () => {

@@ -2,5 +2,5 @@
    every other file uses, so they come first. */
 @import "./styles/tokens.css";
 @import "./styles/base.css";
-@import "./styles/layout.css";
+@import "./styles/landing.css";
 @import "./styles/a11y.css";

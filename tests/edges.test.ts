@@ -128,6 +128,7 @@ describe("small utilities and edges", () => {
         ]),
       news: () => Promise.reject(new Error("no news")),
       fundamentals: () => Promise.reject(new Error("no data")),
+      quotes: () => Promise.resolve([]),
     };
     const pack = await gatherDocuments(reliance, partial, []);
     expect(pack.docs.some((item) => item.kind === "price")).toBe(true);

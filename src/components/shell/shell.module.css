@@ -1,0 +1,255 @@
+/* Workspace shell: a fixed research-desk sidebar, a live market rail, and the content column. */
+.shell {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.15rem;
+  color: #eaf2ea;
+  background:
+    radial-gradient(600px 300px at 50% -20%, rgba(255, 255, 255, 0.08), transparent 70%),
+    linear-gradient(170deg, var(--forest-deep) 0%, var(--forest) 70%, #17402f 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar .wordmark {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fdfbf4;
+  text-decoration: none;
+  padding: 0.1rem 0.3rem 0.9rem;
+}
+
+.sidebar .wordmark b {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.sidebar .wordmark small {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a9c6b2;
+}
+
+.nav {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.75rem;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: #d6e6da;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+  border: 1px solid transparent;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.navItem:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fdfbf4;
+}
+
+.navItem[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fdfbf4;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.navItem .ico {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  opacity: 0.9;
+}
+
+.navItem .sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #a9c6b2;
+  letter-spacing: 0;
+}
+
+.navItem[aria-current="page"] .sub {
+  color: #cfe3d4;
+}
+
+.sidebarFoot {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: #a9c6b2;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebarFoot b {
+  color: #e7f0e9;
+}
+
+/* Content column */
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.marketRail {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 1.6rem;
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+.marketRail .bench {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.marketRail .benchName {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.marketRail .benchPrice {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.marketRail .state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-soft);
+}
+
+.marketRail .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.marketRail .dot.open {
+  background: var(--ok);
+  box-shadow: 0 0 0 0 rgba(31, 107, 69, 0.4);
+  animation: railPulse 2s ease-in-out infinite;
+}
+
+@keyframes railPulse {
+  50% {
+    box-shadow: 0 0 0 5px rgba(31, 107, 69, 0);
+  }
+}
+
+.marketRail .mode {
+  margin-left: auto;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.marketRail .mode b {
+  color: var(--forest-deep);
+}
+
+.up {
+  color: var(--ok);
+}
+.down {
+  color: var(--danger);
+}
+
+.contentInner {
+  flex: 1;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem 1.6rem 3rem;
+}
+
+.viewHead {
+  margin: 0 0 1.5rem;
+}
+
+.viewHead h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.viewHead p {
+  margin: 0.35rem 0 0;
+  max-width: 60ch;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 60rem) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.85rem 1rem;
+  }
+  .sidebar .wordmark {
+    padding: 0;
+  }
+  .sidebar .wordmark small {
+    display: none;
+  }
+  .nav {
+    display: flex;
+    margin: 0;
+    gap: 0.25rem;
+  }
+  .navItem {
+    padding: 0.45rem 0.7rem;
+  }
+  .navItem .sub {
+    display: none;
+  }
+  .sidebarFoot {
+    display: none;
+  }
+}

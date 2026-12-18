@@ -1,6 +1,6 @@
 import YahooFinance from "yahoo-finance2";
 import type { PricePoint } from "./metrics";
-import type { Fundamentals, MarketDataProvider, NewsItem } from "./provider";
+import type { Fundamentals, MarketDataProvider, NewsItem, Quote } from "./provider";
 
 const HISTORY_DAYS = 180;
 const NEWS_COUNT = 6;
@@ -30,6 +30,22 @@ export class YahooProvider implements MarketDataProvider {
       url: item.link,
       publishedAt: new Date(item.providerPublishTime).toISOString(),
     }));
+  }
+
+  async quotes(symbols: readonly string[]): Promise<Quote[]> {
+    if (symbols.length === 0) return [];
+    const results = await this.client.quote([...symbols]);
+    const list = Array.isArray(results) ? results : [results];
+    return list
+      .filter((snapshot) => typeof snapshot?.regularMarketPrice === "number")
+      .map((snapshot) => ({
+        symbol: snapshot.symbol,
+        price: snapshot.regularMarketPrice as number,
+        change: snapshot.regularMarketChange ?? 0,
+        changePercent: snapshot.regularMarketChangePercent ?? 0,
+        currency: snapshot.currency,
+        marketState: snapshot.marketState,
+      }));
   }
 
   async fundamentals(symbol: string): Promise<Fundamentals> {

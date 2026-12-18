@@ -39,7 +39,7 @@ export function PortfolioPanel({ analyses }: { analyses: Analysis[] }) {
 
   return (
     <section className={styles.panel} aria-labelledby="portfolio-title">
-      <h2 id="portfolio-title">3. Paper portfolio</h2>
+      <h2 id="portfolio-title">Paper portfolio</h2>
       <p className={styles.hint}>
         Limits: max {pct(RISK_LIMITS.maxPositionWeight)} per stock,{" "}
         {pct(RISK_LIMITS.maxSectorWeight)} per sector, at least {pct(RISK_LIMITS.minCashWeight)}{" "}

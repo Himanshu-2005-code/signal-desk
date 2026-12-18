@@ -1,5 +1,5 @@
 import type { PricePoint } from "./metrics";
-import type { Fundamentals, MarketDataProvider, NewsItem } from "./provider";
+import type { Fundamentals, MarketDataProvider, NewsItem, Quote } from "./provider";
 
 const SAMPLE_DAYS = 120;
 
@@ -50,5 +50,25 @@ export class SampleProvider implements MarketDataProvider {
 
   async fundamentals(): Promise<Fundamentals> {
     return { trailingPE: 24.5, revenueGrowth: 0.09, profitMargins: 0.12, debtToEquity: 45 };
+  }
+
+  async quotes(symbols: readonly string[]): Promise<Quote[]> {
+    return Promise.all(
+      symbols.map(async (symbol) => {
+        const prices = await this.prices(symbol);
+        const last = prices.at(-1)?.close ?? 0;
+        const prev = prices.at(-2)?.close ?? last;
+        const change = Math.round((last - prev) * 100) / 100;
+        const changePercent = prev === 0 ? 0 : (change / prev) * 100;
+        return {
+          symbol,
+          price: last,
+          change,
+          changePercent: Math.round(changePercent * 100) / 100,
+          currency: "INR",
+          marketState: "CLOSED",
+        };
+      }),
+    );
   }
 }
