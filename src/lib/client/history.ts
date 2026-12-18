@@ -32,12 +32,6 @@ function parse(raw: string): Record<string, Analysis> {
   }
 }
 
-/** Reads saved analyses from the browser, keyed by symbol. Safe on the server (returns {}). */
-export function loadHistory(): Record<string, Analysis> {
-  if (typeof window === "undefined") return {};
-  return parse(getSnapshot());
-}
-
 /** Analyses the user has run in this browser, shared across the Desk and Portfolio views. */
 export function useHistory() {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
